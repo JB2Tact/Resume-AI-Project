@@ -6,10 +6,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.metrics import jaccard_score
 import numpy as np
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
+api_key = os.getenv("GENAI_API_KEY")
 
-genai.configure(api_key="AIzaSyAbswmtIxcR9avXKiJ3vRFFDTS_PBdXoOg")
-
+genai.configure(api_key=api_key)
 model = genai.GenerativeModel("gemini-1.5-flash")
 
 nlp = spacy.load("en_core_web_sm")
